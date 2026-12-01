@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /login
+Disallow: /waitlist
 
 Sitemap: https://ariyahq.com/sitemap.xml

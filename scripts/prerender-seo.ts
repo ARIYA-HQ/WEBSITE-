@@ -88,6 +88,28 @@ function articleSchema(
     };
 }
 
+const sectionLabels: Record<string, { name: string; item: string }> = {
+    '/product/': { name: 'Product', item: `${SITE_URL}/` },
+    '/solutions/': { name: 'Solutions', item: `${SITE_URL}/` },
+    '/resources/': { name: 'Resources', item: `${SITE_URL}/resources/guides` },
+    '/legal/': { name: 'Legal', item: `${SITE_URL}/legal/privacy` },
+};
+
+function defaultBreadcrumb(pathname: string, title: string) {
+    if (pathname === '/') return undefined;
+    const section = Object.entries(sectionLabels).find(([prefix]) => pathname.startsWith(prefix));
+    const items: { '@type': string; position: number; name: string; item: string }[] = [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+    ];
+    if (section) {
+        items.push({ '@type': 'ListItem', position: 2, name: section[1].name, item: section[1].item });
+        items.push({ '@type': 'ListItem', position: 3, name: title, item: new URL(canonicalPathFor(pathname), SITE_URL).toString() });
+    } else {
+        items.push({ '@type': 'ListItem', position: 2, name: title, item: new URL(canonicalPathFor(pathname), SITE_URL).toString() });
+    }
+    return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items };
+}
+
 const articleImages: Record<string, string> = {
     '/wedding-budget': '/images/nigerian-events/event-planner.jpg',
     '/wedding-vendors-nigeria': '/images/nigerian-events/event-planner.jpg',
@@ -340,7 +362,7 @@ for (const [pathname, metadata] of Object.entries(publicPages)) {
                     ),
                 ],
             }
-            : undefined;
+            : defaultBreadcrumb(pathname, metadata.title);
     await fs.mkdir(path.dirname(outputPath), { recursive: true });
     let html = prerenderPageHtml(template, pathname, {
             ...metadata,
@@ -366,7 +388,27 @@ for (const [pathname, metadata] of Object.entries(publicPages)) {
     await fs.writeFile(outputPath, html);
 }
 
-console.log(`Pre-rendered ${Object.keys(publicPages).filter(isIndexableRoute).length} indexable marketing routes.`);
+// Generate 404.html so Vercel returns a real 404 status for unknown routes
+// instead of the SPA catch-all 200 that causes soft-404 issues.
+{
+    const notFoundHtml = prerenderPageHtml(template, '/404', {
+        title: 'Page Not Found',
+        description: 'The requested AriyaHQ page could not be found.',
+        robots: 'noindex, nofollow',
+        canonical: false,
+    });
+    const rendered404 = await renderRoute('/not-a-real-page-trigger-404');
+    const finalHtml = notFoundHtml.replace(
+        '<div id="root"></div>',
+        `<div id="root">${rendered404}</div>`,
+    );
+    await fs.writeFile(path.join(distDir, '404.html'), finalHtml);
+}
+
+// Save the base template for the Vercel serverless blog-SSR handler.
+await fs.writeFile(path.join(distDir, '_template.html'), template);
+
+console.log(`Pre-rendered ${Object.keys(publicPages).filter(isIndexableRoute).length} indexable marketing routes + 404.html`);
 } finally {
     await vite.close();
 }

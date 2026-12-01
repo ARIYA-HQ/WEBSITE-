@@ -6,12 +6,16 @@ import fs from 'fs';
 import path from 'path';
 import { db, WAITLIST_ROLES, WaitlistRole } from './db/supabase.js';
 import { loopsService } from './loopsService.js';
+import { readFile } from 'node:fs/promises';
 import { buildSitemapXml } from '../src/seo/sitemap.js';
+import { prerenderPageHtml } from '../src/seo/prerender.js';
+import { SITE_URL } from '../src/seo/routes.js';
 import {
     mergePublicWeddingSeoPosts,
     publicWeddingSeoPosts,
     publicEventManagementSeoPosts,
 } from '../src/data/publicWeddingBlogPosts.js';
+import type { BlogPost } from './db/supabase.js';
 
 // Shared Express app for the marketing site's API. server/index.ts adds static
 // file serving + listen for the VPS; api/index.ts re-exports it for Vercel.
@@ -48,6 +52,96 @@ app.get('/sitemap.xml', async (_req, res) => {
     } catch (err) {
         console.error('Sitemap generation error:', err);
         res.status(500).type('text/plain').send('Unable to generate sitemap');
+    }
+});
+
+// --- Blog SSR (Vercel) ---
+// On the VPS, server/index.ts handles this with a richer pipeline. On Vercel
+// we still want proper meta tags and structured data in the first response.
+
+let _blogTemplate: string | null = null;
+async function getBlogTemplate(): Promise<string> {
+    if (_blogTemplate) return _blogTemplate;
+    try {
+        _blogTemplate = await readFile(
+            path.join(process.cwd(), 'dist', '_template.html'),
+            'utf8',
+        );
+    } catch {
+        _blogTemplate = await readFile(
+            path.join(process.cwd(), 'dist', 'index.html'),
+            'utf8',
+        );
+    }
+    return _blogTemplate;
+}
+
+app.get('/resources/blog/:slug', async (req, res) => {
+    try {
+        const rows = await db.blogPosts.getAll();
+        if (!Array.isArray(rows)) throw new Error('Invalid blog query result');
+
+        const post = (rows as BlogPost[]).find(
+            (r) =>
+                r.status === 'published' &&
+                (r.slug?.trim() || String(r.id)) === req.params.slug,
+        );
+        const template = await getBlogTemplate();
+
+        if (!post) {
+            res.status(404).type('html').send(
+                prerenderPageHtml(template, req.path, {
+                    title: 'Article Not Found',
+                    description:
+                        'The requested Ariya Journal article could not be found.',
+                    robots: 'noindex, nofollow',
+                    canonical: false,
+                }),
+            );
+            return;
+        }
+
+        const description =
+            post.excerpt?.trim() ||
+            post.content
+                .replace(/<[^>]*>/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim()
+                .slice(0, 160);
+        const canonical = `${SITE_URL}/resources/blog/${encodeURIComponent(post.slug?.trim() || String(post.id))}`;
+        const html = prerenderPageHtml(template, req.path, {
+            title: post.title,
+            description,
+            image: post.image,
+            article: true,
+            structuredData: {
+                '@context': 'https://schema.org',
+                '@type': 'Article',
+                headline: post.title,
+                description,
+                image: post.image
+                    ? [new URL(post.image, SITE_URL).toString()]
+                    : undefined,
+                datePublished:
+                    post.date && !Number.isNaN(Date.parse(post.date))
+                        ? new Date(post.date).toISOString()
+                        : undefined,
+                author: post.author
+                    ? { '@type': 'Person', name: post.author }
+                    : undefined,
+                publisher: {
+                    '@type': 'Organization',
+                    name: 'AriyaHQ',
+                    url: SITE_URL,
+                },
+                mainEntityOfPage: canonical,
+            },
+        });
+        res.setHeader('Cache-Control', 'public, max-age=300');
+        res.type('html').send(html);
+    } catch (error) {
+        console.error('Blog SSR error:', error);
+        res.status(500).type('text/plain').send('Unable to render article');
     }
 });
 
