@@ -472,12 +472,14 @@ function FullWebsitePreviewModal({
                   <p className="text-[10px] font-bold uppercase tracking-[.25em] text-white/80">
                     {copy.date} · Lagos, Nigeria
                   </p>
-                  <h1
+                  <p
+                    role="heading"
+                    aria-level={2}
                     className="mt-5 text-5xl leading-[.95] sm:text-7xl"
                     style={{ fontFamily }}
                   >
                     {copy.title}
-                  </h1>
+                  </p>
                   <p className="mt-5 font-serif text-lg italic text-white/85 sm:text-2xl">
                     {copy.subtitle}
                   </p>
@@ -509,12 +511,14 @@ function FullWebsitePreviewModal({
                 <p className="text-[10px] font-bold uppercase tracking-[.25em] text-white/85">
                   {copy.date} · Lagos, Nigeria
                 </p>
-                <h1
+                <p
+                  role="heading"
+                  aria-level={2}
                   className="mt-6 text-5xl leading-[.95] sm:text-7xl"
                   style={{ fontFamily }}
                 >
                   {copy.title}
-                </h1>
+                </p>
                 <p className="mt-5 font-serif text-xl italic text-white/90 sm:text-2xl">
                   {copy.subtitle}
                 </p>

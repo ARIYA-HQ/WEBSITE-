@@ -7,9 +7,9 @@ import heroFloral from '../assets/images/hero_floral.jpg';
 import { EVENT_IMAGES } from '../config/eventImages';
 
 const heroImages = [
-    EVENT_IMAGES.coupleReception, // Nigerian couple (1st)
-    heroTable,   // Table (2nd)
-    heroFloral   // Floral (3rd)
+    { src: EVENT_IMAGES.coupleReception, alt: 'Nigerian couple at a wedding reception' },
+    { src: heroTable, alt: 'Decorated event table setting' },
+    { src: heroFloral, alt: 'Floral arrangement for a celebration' },
 ];
 
 export default function HeroSlider() {
@@ -29,13 +29,13 @@ export default function HeroSlider() {
             <AnimatePresence initial={false}>
                 <motion.img
                     key={index}
-                    src={heroImages[index]}
+                    src={heroImages[index].src}
                     initial={{ opacity: 0, scale: 1.1 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 1.5, ease: "easeInOut" }}
                     className="absolute inset-0 w-full h-full object-cover brightness-50"
-                    alt=""
+                    alt={heroImages[index].alt}
                     fetchPriority={index === 0 ? 'high' : undefined}
                 />
             </AnimatePresence>

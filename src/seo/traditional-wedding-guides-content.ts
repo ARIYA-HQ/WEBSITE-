@@ -15,6 +15,7 @@ export interface TraditionalWeddingGuideContent {
         note?: string;
     }[];
     faqs: { question: string; answer: string }[];
+    related?: { label: string; href: string }[];
 }
 
 export const yorubaWeddingGuide: TraditionalWeddingGuideContent = {
@@ -127,6 +128,12 @@ export const yorubaWeddingGuide: TraditionalWeddingGuideContent = {
             question: 'How do we plan a Yoruba traditional wedding budget?',
             answer: 'List current costs for the venue, food, attire, gifts, vendors, transport and guest arrangements. Confirm customary requirements with family representatives and include a contingency.',
         },
+    ],
+    related: [
+        { label: 'Nigerian traditional wedding overview', href: '/nigerian-traditional-wedding' },
+        { label: 'Wedding engagement list guide', href: '/nigerian-wedding-engagement-list' },
+        { label: 'Wedding planning guide', href: '/wedding-planning' },
+        { label: 'Wedding budget breakdown', href: '/wedding-budget' },
     ],
 };
 
@@ -242,6 +249,12 @@ export const igboWeddingGuide: TraditionalWeddingGuideContent = {
             answer: 'Some couples hold both on the same date and others choose separate dates or a different arrangement. Coordinate with family, religious institutions and relevant authorities as applicable.',
         },
     ],
+    related: [
+        { label: 'Nigerian traditional wedding overview', href: '/nigerian-traditional-wedding' },
+        { label: 'Wedding engagement list guide', href: '/nigerian-wedding-engagement-list' },
+        { label: 'Wedding planning guide', href: '/wedding-planning' },
+        { label: 'Wedding budget breakdown', href: '/wedding-budget' },
+    ],
 };
 
 export const hausaWeddingGuide: TraditionalWeddingGuideContent = {
@@ -354,6 +367,12 @@ export const hausaWeddingGuide: TraditionalWeddingGuideContent = {
             question: 'Are Hausa wedding customs the same everywhere?',
             answer: 'No. Hausa families are diverse and customs differ. Confirm ceremony details with the couple, their families and relevant religious advisers.',
         },
+    ],
+    related: [
+        { label: 'Nigerian traditional wedding overview', href: '/nigerian-traditional-wedding' },
+        { label: 'Wedding engagement list guide', href: '/nigerian-wedding-engagement-list' },
+        { label: 'Wedding planning guide', href: '/wedding-planning' },
+        { label: 'Aso-Ebi fabric guide', href: '/aso-ebi-in-nigeria' },
     ],
 };
 
@@ -476,5 +495,12 @@ export const nigerianEngagementListGuide: TraditionalWeddingGuideContent = {
             question: 'When should the groom’s family receive the list?',
             answer: 'Ask the family when they expect to share it. Request it early enough to clarify items, budget, responsibilities and delivery.',
         },
+    ],
+    related: [
+        { label: 'Nigerian traditional wedding overview', href: '/nigerian-traditional-wedding' },
+        { label: 'Wedding budget breakdown', href: '/wedding-budget' },
+        { label: 'Yoruba traditional wedding', href: '/yoruba-traditional-wedding' },
+        { label: 'Igbo traditional wedding', href: '/igbo-traditional-wedding' },
+        { label: 'Hausa traditional wedding', href: '/hausa-traditional-wedding' },
     ],
 };

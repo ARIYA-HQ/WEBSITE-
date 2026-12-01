@@ -27,6 +27,7 @@ export default function VideoShowcase() {
             <motion.img
                 src={EVENT_IMAGES.pinkGeleCelebration}
                 alt=""
+                aria-hidden="true"
                 loading="lazy"
                 className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-60"
                 initial={false}

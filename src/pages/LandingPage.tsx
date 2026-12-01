@@ -11,6 +11,7 @@ import {
     Ticket,
     Users,
 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import SEO from '../components/common/SEO';
 import Button from '../components/common/Button';
 import VideoShowcase from '../components/VideoShowcase';
@@ -216,7 +217,7 @@ export default function LandingPage() {
                     />
                     <img
                         src={EVENT_IMAGES.coupleReception}
-                        alt=""
+                        alt="Couple celebrating at a traditional Nigerian wedding reception"
                         fetchPriority="high"
                         width={922}
                         height={768}
@@ -481,17 +482,17 @@ export default function LandingPage() {
                             ))}
                         </ul>
                         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                            <a href="/product/websites">
+                            <Link to="/product/websites">
                                 <Button icon={ArrowRight} iconPosition="right">
                                     Explore website themes
                                 </Button>
-                            </a>
-                            <a
-                                href="/wedding-website"
+                            </Link>
+                            <Link
+                                to="/wedding-website"
                                 className="inline-flex min-h-12 items-center justify-center px-3 text-sm font-semibold text-[#80502c] hover:text-[#5f371a] dark:text-[#f0c99e] dark:hover:text-white"
                             >
                                 Read the website guide
-                            </a>
+                            </Link>
                         </div>
                     </div>
                 </div>
@@ -562,6 +563,7 @@ export default function LandingPage() {
                 <motion.img
                     src={EVENT_IMAGES.pinkGeleDance}
                     alt=""
+                    aria-hidden="true"
                     loading="lazy"
                     className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
                     initial={false}
@@ -817,12 +819,12 @@ export default function LandingPage() {
                 </div>
                 <div className="mx-auto mt-8 max-w-7xl md:pl-[calc(37.5%+1.25rem)]">
                     <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
-                        <a href="/resources/faq" className="text-[#80502c] hover:underline dark:text-[#f0c99e]">
+                        <Link to="/resources/faq" className="text-[#80502c] hover:underline dark:text-[#f0c99e]">
                             Visit all FAQs
-                        </a>
-                        <a href="/resources/help-center" className="text-[#80502c] hover:underline dark:text-[#f0c99e]">
+                        </Link>
+                        <Link to="/resources/help-center" className="text-[#80502c] hover:underline dark:text-[#f0c99e]">
                             Open the help centre
-                        </a>
+                        </Link>
                     </div>
                 </div>
             </section>

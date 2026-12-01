@@ -79,10 +79,10 @@ export default function HelpCenterPage() {
                             <ul className="space-y-3">
                                 {cat.articles.map((article, aIdx) => (
                                     <li key={aIdx}>
-                                        <a href="/contact" className="flex items-center gap-2 text-sm text-gray-400 hover:text-primary-600 transition-colors font-medium group/link">
+                                        <Link to="/contact" className="flex items-center gap-2 text-sm text-gray-400 hover:text-primary-600 transition-colors font-medium group/link">
                                             <span className="w-1.5 h-1.5 rounded-full bg-gray-200 dark:bg-gray-700 group-hover/link:bg-primary-600 transition-colors" />
                                             {article}
-                                        </a>
+                                        </Link>
                                     </li>
                                 ))}
                             </ul>

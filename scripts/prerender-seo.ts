@@ -111,16 +111,28 @@ function defaultBreadcrumb(pathname: string, title: string) {
 }
 
 const articleImages: Record<string, string> = {
+    '/wedding-planning': '/images/nigerian-events/yoruba-traditional-couple.jpg',
     '/wedding-budget': '/images/nigerian-events/event-planner.jpg',
-    '/wedding-vendors-nigeria': '/images/nigerian-events/event-planner.jpg',
+    '/wedding-vendors-nigeria': '/images/nigerian-events/florist-at-work.jpg',
     '/wedding-venues-nigeria': '/images/nigerian-events/wedding-couple-venue.jpg',
     '/wedding-checklist-timeline': '/images/nigerian-events/wedding-couple-walking.jpg',
     '/aso-ebi-in-nigeria': '/images/nigerian-events/pink-gele-celebration.jpg',
-    '/wedding-invitation-cards-nigeria': '/images/nigerian-events/pink-gele-celebration.jpg',
+    '/wedding-invitation-cards-nigeria': '/images/nigerian-events/women-celebrating.jpg',
     '/wedding-gift-registry-nigeria': '/images/nigerian-events/traditional-couple-reception.jpg',
     '/wedding-wishlist': '/images/nigerian-events/wedding-couple-reception.jpg',
+    '/wedding-website': '/images/nigerian-events/wedding-couple-embrace.jpg',
+    '/digital-wedding-invitations': '/images/nigerian-events/joyful-pink-gele-dance.jpg',
+    '/wedding-rsvp-guest-management': '/images/nigerian-events/men-celebrating.jpg',
+    '/nigerian-traditional-wedding': '/images/nigerian-events/yoruba-traditional-couple.jpg',
+    '/yoruba-traditional-wedding': '/images/nigerian-events/yoruba-traditional-couple.jpg',
+    '/igbo-traditional-wedding': '/images/nigerian-events/traditional-couple-reception.jpg',
+    '/hausa-traditional-wedding': '/images/nigerian-events/wedding-couple-embrace.jpg',
+    '/nigerian-wedding-engagement-list': '/images/nigerian-events/women-celebrating.jpg',
     '/event-ticketing-nigeria': '/images/nigerian-events/event-planner.jpg',
-    '/event-registration-nigeria': '/images/nigerian-events/event-planner.jpg',
+    '/event-registration-nigeria': '/images/nigerian-events/men-celebrating.jpg',
+    '/bulk-sms-for-events': '/images/nigerian-events/event-planner.jpg',
+    '/bulk-email-for-events': '/images/nigerian-events/event-planner.jpg',
+    '/qr-code-guest-passes': '/images/nigerian-events/men-celebrating.jpg',
 };
 
 try {

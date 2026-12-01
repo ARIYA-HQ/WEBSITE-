@@ -178,6 +178,13 @@ export default function TraditionalWeddingGuide({
                                 <Link key={href} className="break-words hover:text-white" to={href}>{label}</Link>
                             ))}
                         </div>
+                        {content.related && content.related.length > 0 && (
+                            <div className="flex flex-wrap gap-x-5 gap-y-3 text-sm font-bold text-white/80">
+                                {content.related.map(({ href, label }) => (
+                                    <Link key={href} className="break-words hover:text-white" to={href}>{label}</Link>
+                                ))}
+                            </div>
+                        )}
                     </div>
                 </div>
             </section>

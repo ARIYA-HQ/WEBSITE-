@@ -18,64 +18,64 @@ export const publicPages: Record<string, { title: string; description: string }>
             'Plan weddings, birthdays and corporate events with AriyaHQ. Discover vendors, create event websites, organise guests and explore digital invitations.',
     },
     '/product/marketplace': {
-        title: 'Event Vendor Marketplace',
-        description: 'Discover event vendors and services for weddings, celebrations and other occasions with AriyaHQ.',
+        title: 'Event Vendor Marketplace in Nigeria',
+        description: 'Discover and compare event vendors for weddings, birthdays and celebrations in Nigeria. Browse profiles, services and reviews on AriyaHQ.',
     },
     '/product/wishlist': {
-        title: 'Ariya Wishlist Catalogue',
-        description: 'Browse current gift items in the Ariya catalogue and find thoughtful additions for your event wishlist.',
+        title: 'Wedding & Event Gift Wishlist Catalogue',
+        description: 'Browse gift items in the Ariya catalogue and create a shareable wishlist for your wedding, birthday or celebration. Help guests choose the perfect gift.',
     },
     '/product/websites': {
-        title: 'Event Website Builder',
-        description: 'Create a website for your wedding, party or event and share event information with your guests.',
+        title: 'Create a Free Event Website in Nigeria',
+        description: 'Build a beautiful website for your wedding, party or event with AriyaHQ. Share event details, directions and RSVP information with your guests.',
     },
     '/product/invitations': {
         title: 'Wedding Invitation Designs | Ariya Studio',
-        description: 'Browse Ariya Studio wedding invitation designs and find a style for your celebration.',
+        description: 'Browse Ariya Studio wedding invitation designs and find a style that matches your celebration. Customise, preview and share digital invitations.',
     },
     '/product/studio-designs': {
-        title: 'Ariya Studio Design Templates',
-        description: 'Explore Ariya Studio designs for invitations, guest access cards, thank-you notes, table numbers and place cards.',
+        title: 'Event Stationery Design Templates | Ariya Studio',
+        description: 'Explore Ariya Studio designs for invitations, guest access cards, thank-you notes, table numbers and place cards for weddings and events.',
     },
     '/solutions/agencies': {
-        title: 'Event Tools for Agencies',
-        description: 'Coordinate event planning, clients and vendor workflows with AriyaHQ.',
+        title: 'Event Planning Software for Agencies',
+        description: 'Coordinate event planning, manage multiple clients and streamline vendor workflows with AriyaHQ tools built for agencies and teams.',
     },
     '/solutions/vendors': {
-        title: 'AriyaHQ for Event Vendors',
-        description: 'Showcase your event services and connect with people planning celebrations on AriyaHQ.',
+        title: 'Grow Your Event Business on AriyaHQ',
+        description: 'Showcase your event services, connect with couples and hosts planning celebrations, and manage bookings on AriyaHQ.',
     },
     '/solutions/enterprise': {
-        title: 'Event Management for Organisations',
-        description: 'Explore AriyaHQ tools for organisations coordinating events, guests and registrations.',
+        title: 'Event Management Software for Organisations',
+        description: 'Explore AriyaHQ tools for organisations coordinating corporate events, conferences, registrations and guest management at scale.',
     },
     '/solutions/individuals': {
-        title: 'Plan Your Event with AriyaHQ',
-        description: 'Plan a wedding, birthday or celebration with event tools designed for individuals and hosts.',
+        title: 'Plan Your Wedding or Event with AriyaHQ',
+        description: 'Plan a wedding, birthday or celebration with event tools designed for individuals and hosts. Create a website, manage guests and find vendors.',
     },
     '/solutions/planners': {
-        title: 'Tools for Professional Event Planners',
-        description: 'Manage event plans, clients, vendors and guest details with AriyaHQ.',
+        title: 'Tools for Professional Event Planners in Nigeria',
+        description: 'Manage event plans, client details, vendor bookings and guest lists with AriyaHQ tools built for professional event planners.',
     },
     '/resources/blog': {
-        title: 'Event Planning Journal',
-        description: 'Read practical ideas and guidance for weddings, celebrations and event planning.',
+        title: 'Event Planning Journal: Tips, Ideas & Guides',
+        description: 'Read practical ideas, planning tips and guidance for weddings, celebrations and events in Nigeria from the AriyaHQ journal.',
     },
     '/resources/case-studies': {
         title: 'AriyaHQ Customer Stories',
         description: 'Explore event and business stories from people using AriyaHQ.',
     },
     '/resources/guides': {
-        title: 'Event Planning Guides and Templates',
-        description: 'Browse event planning guides, templates and checklists from AriyaHQ.',
+        title: 'Event Planning Guides, Templates and Checklists',
+        description: 'Browse event planning guides, templates and checklists from AriyaHQ. Find step-by-step resources for weddings, celebrations and corporate events.',
     },
     '/resources/faq': {
-        title: 'Frequently Asked Questions',
-        description: 'Find answers to common questions about planning and managing events with AriyaHQ.',
+        title: 'Frequently Asked Questions About AriyaHQ',
+        description: 'Find answers to common questions about planning events, managing guests, selling tickets and using AriyaHQ tools.',
     },
     '/resources/help-center': {
-        title: 'AriyaHQ Help Center',
-        description: 'Find help using AriyaHQ event planning and management tools.',
+        title: 'AriyaHQ Help Center: Guides and Support',
+        description: 'Find help using AriyaHQ event planning and management tools. Browse support articles, how-to guides and troubleshooting tips.',
     },
     '/pricing': {
         title: 'AriyaHQ Pricing: Event Planning, Ticketing and Guest Tools',
@@ -198,28 +198,28 @@ export const publicPages: Record<string, { title: string; description: string }>
         description: 'Understand Nigerian wedding engagement lists, cultural examples, family responsibilities, budgeting and preparation steps.',
     },
     '/about': {
-        title: 'About AriyaHQ',
-        description: 'Learn about AriyaHQ and our tools for planning and managing events.',
+        title: 'About AriyaHQ: Our Story and Mission',
+        description: 'Learn about AriyaHQ, our mission to simplify event planning in Nigeria, and the tools we build for hosts, planners and vendors.',
     },
     '/ambassadors': {
-        title: 'AriyaHQ Ambassadors',
-        description: 'Learn about the AriyaHQ Ambassadors programme and how to get involved.',
+        title: 'Become an AriyaHQ Ambassador',
+        description: 'Join the AriyaHQ Ambassadors programme. Represent the platform, connect with event communities and help shape the future of event planning.',
     },
     '/contact': {
-        title: 'Contact AriyaHQ',
-        description: 'Contact the AriyaHQ team for help, questions or partnership enquiries.',
+        title: 'Contact AriyaHQ: Get in Touch',
+        description: 'Contact the AriyaHQ team for help, partnership enquiries or general questions about our event planning tools.',
     },
     '/careers': {
-        title: 'Careers at AriyaHQ',
-        description: 'Explore career opportunities and ways to work with AriyaHQ.',
+        title: 'Careers at AriyaHQ: Join Our Team',
+        description: 'Explore career opportunities at AriyaHQ. Join a team building event planning tools for weddings, celebrations and events in Nigeria.',
     },
     '/legal/privacy': {
         title: 'Privacy Policy',
-        description: 'Read how AriyaHQ handles personal information and protects privacy.',
+        description: 'Read how AriyaHQ collects, uses and protects your personal information when you use our event planning tools and services.',
     },
     '/legal/terms': {
         title: 'Terms of Service',
-        description: 'Read the terms that apply when using AriyaHQ services.',
+        description: 'Read the terms and conditions that apply when using AriyaHQ event planning services, tools and the vendor marketplace.',
     },
 };
 
