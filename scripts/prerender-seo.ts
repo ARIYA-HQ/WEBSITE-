@@ -17,6 +17,16 @@ import { faqs } from '../src/pages/resources/FAQPage';
 import { weddingPlanningFaqs } from '../src/seo/wedding-planning-content';
 import { weddingWebsiteFaqs } from '../src/seo/wedding-website-content';
 import { weddingBudgetFaqs } from '../src/seo/wedding-budget-content';
+import {
+    invitationCardsGuide, giftRegistryGuide, wishlistGuide,
+    ticketingGuide, registrationGuide,
+} from '../src/seo/commercial-guides-content';
+import {
+    yorubaWeddingGuide, igboWeddingGuide, hausaWeddingGuide,
+    nigerianEngagementListGuide,
+} from '../src/seo/traditional-wedding-guides-content';
+import { eventFeaturePages } from '../src/seo/event-feature-pages-content';
+import { pricingPages } from '../src/seo/pricing-pages-content';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(scriptDir, '..');
@@ -74,6 +84,7 @@ function articleSchema(
     title: string,
     description: string,
     image: string,
+    dateModified?: string,
 ) {
     const url = new URL(canonicalPathFor(pathname), SITE_URL).toString();
     return {
@@ -85,7 +96,22 @@ function articleSchema(
         image: new URL(image, SITE_URL).toString(),
         author: { '@type': 'Organization', name: 'ÀRIYÁ', url: SITE_URL },
         publisher: { '@type': 'Organization', name: 'ÀRIYÁ', url: SITE_URL },
+        ...(dateModified ? { dateModified } : {}),
     };
+}
+
+const pageDates: Record<string, string> = {};
+for (const g of [invitationCardsGuide, giftRegistryGuide, wishlistGuide, ticketingGuide, registrationGuide]) {
+    if (g.lastUpdated) pageDates[g.path] = '2026-11-01';
+}
+for (const g of [yorubaWeddingGuide, igboWeddingGuide, hausaWeddingGuide, nigerianEngagementListGuide]) {
+    if (g.lastUpdated) pageDates[g.path] = '2026-11-01';
+}
+for (const [p, c] of Object.entries(eventFeaturePages)) {
+    if (c.lastUpdated) pageDates[p] = '2026-11-01';
+}
+for (const [p, c] of Object.entries(pricingPages)) {
+    if (c.lastUpdated) pageDates[p] = '2026-11-01';
 }
 
 const sectionLabels: Record<string, { name: string; item: string }> = {
@@ -135,81 +161,74 @@ const articleImages: Record<string, string> = {
     '/qr-code-guest-passes': '/images/nigerian-events/men-celebrating.jpg',
 };
 
+type FaqEntry = { question: string; answer: string };
+const pageFaqs: Record<string, FaqEntry[]> = {
+    '/wedding-planning': weddingPlanningFaqs,
+    '/wedding-website': weddingWebsiteFaqs,
+    '/wedding-budget': weddingBudgetFaqs,
+    ...[invitationCardsGuide, giftRegistryGuide, wishlistGuide, ticketingGuide, registrationGuide]
+        .reduce((m, g) => ({ ...m, [g.path]: g.faqs }), {} as Record<string, FaqEntry[]>),
+    ...[yorubaWeddingGuide, igboWeddingGuide, hausaWeddingGuide, nigerianEngagementListGuide]
+        .reduce((m, g) => ({ ...m, [g.path]: g.faqs }), {} as Record<string, FaqEntry[]>),
+    ...Object.fromEntries(
+        Object.entries(eventFeaturePages).map(([p, c]) => [p, c.faqs]),
+    ),
+    ...Object.fromEntries(
+        Object.entries(pricingPages).map(([p, c]) => [p, c.faqs]),
+    ),
+};
+
+const pageHowTo: Record<string, { name: string; steps: { name: string; text: string }[] }> = {};
+for (const [p, content] of Object.entries(eventFeaturePages)) {
+    const stepsSection = content.sections.find(s => s.type === 'steps');
+    if (stepsSection && stepsSection.type === 'steps') {
+        pageHowTo[p] = {
+            name: stepsSection.title,
+            steps: stepsSection.items.map(s => ({ name: s.title, text: s.description })),
+        };
+    }
+}
+
+function howToSchema(data: { name: string; steps: { name: string; text: string }[] }) {
+    return {
+        '@type': 'HowTo',
+        name: data.name,
+        step: data.steps.map((s, i) => ({
+            '@type': 'HowToStep',
+            position: i + 1,
+            name: s.name,
+            text: s.text,
+        })),
+    };
+}
+
+function faqSchema(items: FaqEntry[]) {
+    return {
+        '@type': 'FAQPage',
+        mainEntity: items.map(({ question, answer }) => ({
+            '@type': 'Question',
+            name: question,
+            acceptedAnswer: { '@type': 'Answer', text: answer },
+        })),
+    };
+}
+
 try {
 for (const [pathname, metadata] of Object.entries(publicPages)) {
     if (!isIndexableRoute(pathname)) continue;
     const outputPath = pathname === '/'
         ? path.join(distDir, 'index.html')
         : path.join(distDir, pathname.slice(1), 'index.html');
-    const structuredData = pathname === '/resources/faq'
+    let structuredData: Record<string, unknown> | undefined = pathname === '/resources/faq'
         ? {
             '@context': 'https://schema.org',
             '@type': 'FAQPage',
             mainEntity: faqs.flatMap(section => section.questions.map(question => ({
                 '@type': 'Question',
                 name: question.q,
-                acceptedAnswer: {
-                    '@type': 'Answer',
-                    text: question.a,
-                },
+                acceptedAnswer: { '@type': 'Answer', text: question.a },
             }))),
         }
-        : pathname === '/wedding-planning'
-            ? {
-                '@context': 'https://schema.org',
-                '@type': 'FAQPage',
-                mainEntity: weddingPlanningFaqs.map(({ question, answer }) => ({
-                    '@type': 'Question',
-                    name: question,
-                    acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: answer,
-                    },
-                })),
-            }
-        : pathname === '/wedding-website'
-            ? {
-                '@context': 'https://schema.org',
-                '@type': 'FAQPage',
-                mainEntity: weddingWebsiteFaqs.map(({ question, answer }) => ({
-                    '@type': 'Question',
-                    name: question,
-                    acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: answer,
-                    },
-                })),
-            }
-        : pathname === '/wedding-budget'
-            ? {
-                '@context': 'https://schema.org',
-                '@graph': [
-                    {
-                        '@type': 'BreadcrumbList',
-                        itemListElement: [
-                            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://ariyahq.com/' },
-                            { '@type': 'ListItem', position: 2, name: 'Wedding Budget Nigeria', item: 'https://ariyahq.com/wedding-budget' },
-                        ],
-                    },
-                    articleSchema(
-                        pathname,
-                        metadata.title,
-                        metadata.description,
-                        '/images/nigerian-events/event-planner.jpg',
-                    ),
-                    {
-                        '@type': 'FAQPage',
-                        mainEntity: weddingBudgetFaqs.map(({ question, answer }) => ({
-                            '@type': 'Question',
-                            name: question,
-                            acceptedAnswer: {
-                                '@type': 'Answer',
-                                text: answer,
-                            },
-                        })),
-                    },
-                ],
-            }
         : pathname === '/digital-wedding-invitations'
             ? {
                 '@context': 'https://schema.org',
@@ -244,6 +263,7 @@ for (const [pathname, metadata] of Object.entries(publicPages)) {
                         metadata.title,
                         metadata.description,
                         '/images/nigerian-events/event-planner.jpg',
+                        pageDates[pathname],
                     ),
                 ],
             }
@@ -263,6 +283,7 @@ for (const [pathname, metadata] of Object.entries(publicPages)) {
                         metadata.title,
                         metadata.description,
                         articleImages[pathname],
+                        pageDates[pathname],
                     ),
                 ],
             }
@@ -282,6 +303,7 @@ for (const [pathname, metadata] of Object.entries(publicPages)) {
                         metadata.title,
                         metadata.description,
                         '/images/nigerian-events/wedding-couple-walking.jpg',
+                        pageDates[pathname],
                     ),
                 ],
             }
@@ -302,6 +324,7 @@ for (const [pathname, metadata] of Object.entries(publicPages)) {
                         metadata.title,
                         metadata.description,
                         '/images/nigerian-events/pink-gele-celebration.jpg',
+                        pageDates[pathname],
                     ),
                 ],
             }
@@ -371,10 +394,44 @@ for (const [pathname, metadata] of Object.entries(publicPages)) {
                         metadata.title,
                         metadata.description,
                         articleImages[pathname],
+                        pageDates[pathname],
                     ),
                 ],
             }
             : defaultBreadcrumb(pathname, metadata.title);
+
+    const faqItems = pageFaqs[pathname];
+    if (faqItems && structuredData) {
+        const faq = faqSchema(faqItems);
+        const sd = structuredData as Record<string, unknown>;
+        if (Array.isArray(sd['@graph'])) {
+            if (!(sd['@graph'] as Record<string, unknown>[]).some(e => e['@type'] === 'FAQPage')) {
+                (sd['@graph'] as unknown[]).push(faq);
+            }
+        } else if (sd['@type'] === 'BreadcrumbList') {
+            const { '@context': ctx, ...breadcrumb } = sd;
+            structuredData = { '@context': ctx, '@graph': [breadcrumb, faq] };
+        } else if (sd['@type'] !== 'FAQPage') {
+            const { '@context': ctx, ...rest } = sd;
+            structuredData = { '@context': ctx, '@graph': [rest, faq] };
+        }
+    } else if (faqItems) {
+        structuredData = { '@context': 'https://schema.org', ...faqSchema(faqItems) };
+    }
+
+    const howTo = pageHowTo[pathname];
+    if (howTo && structuredData) {
+        const sd = structuredData as Record<string, unknown>;
+        if (Array.isArray(sd['@graph'])) {
+            (sd['@graph'] as unknown[]).push(howToSchema(howTo));
+        } else {
+            const { '@context': ctx, ...rest } = sd;
+            structuredData = { '@context': ctx, '@graph': [rest, howToSchema(howTo)] };
+        }
+    } else if (howTo) {
+        structuredData = { '@context': 'https://schema.org', ...howToSchema(howTo) };
+    }
+
     await fs.mkdir(path.dirname(outputPath), { recursive: true });
     let html = prerenderPageHtml(template, pathname, {
             ...metadata,

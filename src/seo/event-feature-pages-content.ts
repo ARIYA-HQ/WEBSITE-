@@ -24,6 +24,7 @@ type EventFeaturePageContent = {
     intro: string;
     image: string;
     imageAlt: string;
+    lastUpdated?: string;
     highlights: string[];
     sections: FeatureSection[];
     faqs: { question: string; answer: string }[];
@@ -37,6 +38,7 @@ export const eventFeaturePages: Record<string, EventFeaturePageContent> = {
     '/bulk-sms-for-events': {
         path: '/bulk-sms-for-events',
         eyebrow: 'Bulk SMS for events',
+        lastUpdated: 'November 2026',
         title: 'Bulk SMS for Events: Reach Your Guests and Keep Everyone Informed',
         intro: 'Communicate event invitations, reminders and important updates to your audience without sending each message individually. Manage guest information and event communication together with AriyaHQ.',
         image: EVENT_IMAGES.menCelebrating,
@@ -121,6 +123,7 @@ export const eventFeaturePages: Record<string, EventFeaturePageContent> = {
     '/bulk-email-for-events': {
         path: '/bulk-email-for-events',
         eyebrow: 'Bulk email for events',
+        lastUpdated: 'November 2026',
         title: 'Bulk Email for Events: Reach Your Guests with Important Event Updates',
         intro: 'Share event invitations, registration information, reminders and programme updates with your audience. AriyaHQ helps you manage event communication alongside guest and registration information.',
         image: EVENT_IMAGES.womenCelebrating,
@@ -216,6 +219,7 @@ export const eventFeaturePages: Record<string, EventFeaturePageContent> = {
     '/qr-code-guest-passes': {
         path: '/qr-code-guest-passes',
         eyebrow: 'QR code guest passes',
+        lastUpdated: 'November 2026',
         title: 'QR Code Guest Passes: Create Unique Digital Passes for Your Event',
         intro: 'Give each guest a unique digital QR code pass and organise guest information with AriyaHQ. Use guest passes as part of your event access and check-in arrangements.',
         image: EVENT_IMAGES.pinkGeleCelebration,
@@ -313,6 +317,7 @@ export const eventFeaturePages: Record<string, EventFeaturePageContent> = {
     '/event-registration': {
         path: '/event-registration',
         eyebrow: 'Event registration',
+        lastUpdated: 'November 2026',
         title: 'Event Registration Software: Manage Event Registrations with AriyaHQ',
         intro: 'Collect and organise attendee information, manage RSVPs and prepare guests for event access. AriyaHQ connects event registration with guest management and event communication.',
         image: EVENT_IMAGES.eventPlanner,
@@ -412,6 +417,7 @@ export const eventFeaturePages: Record<string, EventFeaturePageContent> = {
     '/event-check-in': {
         path: '/event-check-in',
         eyebrow: 'Event check-in',
+        lastUpdated: 'November 2026',
         title: 'Event Check-in Software: Manage Guest Entry with AriyaHQ',
         intro: 'Prepare guest information, registrations and unique QR code passes to support your event access arrangements. AriyaHQ helps you organise the work that happens before guests arrive.',
         image: EVENT_IMAGES.coupleReceptionGuests,

@@ -13,6 +13,7 @@
     "dev": "concurrently \"npm run server\" \"vite\"",
     "dev:docker": "vite",
     "build": "vite build && tsx scripts/prerender-seo.ts",
+    "postbuild": "tsx scripts/submit-indexnow.ts",
     "build:prod": "npm run build",
     "type-check": "tsc",
     "preview": "vite preview",

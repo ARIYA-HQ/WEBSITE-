@@ -74,6 +74,7 @@ type PricingPageContent = {
     title: string;
     intro: string;
     heroNote?: string;
+    lastUpdated?: string;
     blocks: PricingBlock[];
     faqs: { question: string; answer: string }[];
     related: { label: string; href: string }[];
@@ -220,6 +221,7 @@ export const pricingPages: Record<PricingPagePath, PricingPageContent> = {
     '/bulk-sms-email-pricing': {
         path: '/bulk-sms-email-pricing',
         eyebrow: 'Messaging pricing',
+        lastUpdated: 'November 2026',
         title: 'Bulk SMS and Email Pricing in Nigeria',
         intro: 'Choose a messaging credit package for event invitations, reminders and updates. AriyaHQ uses a shared account balance for SMS and email, with no monthly or annual messaging subscription.',
         heroNote: 'Credit usage varies by channel and message length. A credit is not always equal to one SMS or one email recipient.',
@@ -299,6 +301,7 @@ export const pricingPages: Record<PricingPagePath, PricingPageContent> = {
     '/event-ticketing-pricing': {
         path: '/event-ticketing-pricing',
         eyebrow: 'Event ticketing fees',
+        lastUpdated: 'November 2026',
         title: 'Event Ticketing Fees in Nigeria: AriyaHQ Pricing Explained',
         intro: `Create your event and sell paid tickets with a ${ticketRate} AriyaHQ service fee on the value of paid ticket sales. There is no monthly or annual subscription for core event planning.`,
         heroNote: 'AriyaHQ’s service fee is separate from payment processor charges.',
@@ -406,6 +409,7 @@ export const pricingPages: Record<PricingPagePath, PricingPageContent> = {
     '/qr-code-guest-pass-pricing': {
         path: '/qr-code-guest-pass-pricing',
         eyebrow: 'QR guest pass pricing',
+        lastUpdated: 'November 2026',
         title: 'QR Code Guest Pass Pricing in Nigeria',
         intro: 'Issue unique digital QR code guest passes and organise event access without a monthly subscription. Every event includes free test passes, with paid capacity priced progressively by quantity bracket.',
         heroNote: `${GUEST_PASS_FREE_TEST} free test passes per event. Paid pass rates decrease across higher quantity brackets.`,
@@ -489,6 +493,7 @@ export const pricingPages: Record<PricingPagePath, PricingPageContent> = {
     '/event-website-pricing': {
         path: '/event-website-pricing',
         eyebrow: 'Event website pricing',
+        lastUpdated: 'November 2026',
         title: 'Custom Event Website Pricing in Nigeria',
         intro: 'Give your wedding, conference or celebration a dedicated online home. AriyaHQ event websites have no monthly subscription, with optional upgrades for extended availability and custom domains.',
         heroNote: 'Extended website availability and a custom domain are separate options with separate pricing.',
@@ -588,6 +593,7 @@ export const pricingPages: Record<PricingPagePath, PricingPageContent> = {
     '/event-management-software-pricing': {
         path: '/event-management-software-pricing',
         eyebrow: 'Event software pricing',
+        lastUpdated: 'November 2026',
         title: 'Event Management Software Pricing in Nigeria',
         intro: 'Create events and use AriyaHQ’s core planning tools without a monthly or annual subscription. Pay applicable fees when you sell tickets, purchase messaging or guest pass capacity, or choose optional services.',
         heroNote: 'Pricing below is based on AriyaHQ’s configured service rates. Review applicable charges and conditions in checkout before purchase.',

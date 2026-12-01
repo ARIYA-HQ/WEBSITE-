@@ -5,6 +5,7 @@ import type { ResourceGuideContent } from '../components/marketing/ResourceGuide
 export const invitationCardsGuide: ResourceGuideContent = {
     path: '/wedding-invitation-cards-nigeria',
     eyebrow: 'Wedding invitations',
+    lastUpdated: 'November 2026',
     title: 'Wedding Invitation Cards in Nigeria: Designs, Wording and Costs',
     intro: 'Compare printed and digital invitation options, prepare clear wording and share the right details with guests for your Nigerian wedding.',
     image: EVENT_IMAGES.pinkGeleCelebration,
@@ -64,6 +65,7 @@ export const invitationCardsGuide: ResourceGuideContent = {
 export const giftRegistryGuide: ResourceGuideContent = {
     path: '/wedding-gift-registry-nigeria',
     eyebrow: 'Wedding gifts',
+    lastUpdated: 'November 2026',
     title: 'Wedding Gift Registry in Nigeria: Create a Wishlist Guests Can Use',
     intro: 'Learn how couples can organise practical gift preferences, communicate them graciously and make gift-giving easier for family and friends.',
     image: EVENT_IMAGES.coupleReception,
@@ -136,6 +138,7 @@ export const giftRegistryGuide: ResourceGuideContent = {
 export const wishlistGuide: ResourceGuideContent = {
     path: '/wedding-wishlist',
     eyebrow: 'Wedding wishlist',
+    lastUpdated: 'November 2026',
     title: 'Wedding Wishlist in Nigeria: Create and Share Your Gift List',
     intro: 'Build a thoughtful wedding wishlist with useful ideas, clear details and options that make it easier for guests to choose a gift.',
     image: EVENT_IMAGES.coupleReceptionGuests,
@@ -209,6 +212,7 @@ export const wishlistGuide: ResourceGuideContent = {
 export const ticketingGuide: ResourceGuideContent = {
     path: '/event-ticketing-nigeria',
     eyebrow: 'Event ticketing',
+    lastUpdated: 'November 2026',
     title: 'Event Ticketing in Nigeria: Sell Tickets Online and Manage Guests',
     intro: 'Understand ticket categories, online registration, payment checks and event-day entry so you can plan a ticketing process that fits your event.',
     image: EVENT_IMAGES.eventPlanner,
@@ -286,6 +290,7 @@ export const ticketingGuide: ResourceGuideContent = {
 export const registrationGuide: ResourceGuideContent = {
     path: '/event-registration-nigeria',
     eyebrow: 'Event registration',
+    lastUpdated: 'November 2026',
     title: 'Event Registration in Nigeria: Manage Attendees Online',
     intro: 'Learn how to collect attendee details, manage sign-ups, communicate event information and prepare a clear check-in process.',
     image: EVENT_IMAGES.eventPlanner,

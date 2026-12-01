@@ -7,6 +7,7 @@ export interface TraditionalWeddingGuideContent {
     intro: string;
     image: string;
     imageAlt: string;
+    lastUpdated?: string;
     sections: {
         id: string;
         title: string;
@@ -22,6 +23,7 @@ export const yorubaWeddingGuide: TraditionalWeddingGuideContent = {
     path: '/yoruba-traditional-wedding',
     title: 'Yoruba Traditional Wedding: Customs, Engagement List and Planning Guide',
     eyebrow: 'Yoruba wedding customs',
+    lastUpdated: 'November 2026',
     intro: 'Learn about family introductions, the engagement ceremony, ẹrù ìyàwó, Alaga, traditional attire and practical preparations. Yoruba customs vary between families, towns and religious backgrounds, so treat these as examples and confirm plans with the people involved.',
     image: EVENT_IMAGES.yorubaCouple,
     imageAlt: 'Yoruba couple celebrating in coordinated traditional wedding attire',
@@ -141,6 +143,7 @@ export const igboWeddingGuide: TraditionalWeddingGuideContent = {
     path: '/igbo-traditional-wedding',
     title: 'Igbo Traditional Wedding: Igba Nkwu, Engagement List and Customs',
     eyebrow: 'Igbo wedding customs',
+    lastUpdated: 'November 2026',
     intro: 'Understand common Igbo marriage preparations, Ịkụ Aka, family discussions, customary lists, Ime Ego and the wine-carrying ceremony often associated with Ịgba Nkwụ. Practices vary significantly across Igbo communities and families.',
     image: EVENT_IMAGES.eventPlanner,
     imageAlt: 'Nigerian event planner preparing notes for a wedding celebration',
@@ -261,6 +264,7 @@ export const hausaWeddingGuide: TraditionalWeddingGuideContent = {
     path: '/hausa-traditional-wedding',
     title: 'Hausa Traditional Wedding: Kayan Lefe, Customs and Planning Guide',
     eyebrow: 'Hausa wedding customs',
+    lastUpdated: 'November 2026',
     intro: 'Explore family introductions, Kayan Zance, Kayan Lefe, Sadaki, Sa Lalle and wedding celebrations. Hausa families are culturally and religiously diverse; confirm customs and distinguish family traditions from religious requirements.',
     image: EVENT_IMAGES.eventPlanner,
     imageAlt: 'Nigerian event planner preparing notes for a wedding celebration',
@@ -380,6 +384,7 @@ export const nigerianEngagementListGuide: TraditionalWeddingGuideContent = {
     path: '/nigerian-wedding-engagement-list',
     title: 'Nigerian Traditional Wedding Engagement List: Gifts and Family Preparations',
     eyebrow: 'A practical family planning guide',
+    lastUpdated: 'November 2026',
     intro: 'Learn how traditional wedding engagement lists work, explore examples from Yoruba, Igbo and Hausa preparations, and organise items, family responsibilities and costs. There is no single official list for every Nigerian wedding.',
     image: EVENT_IMAGES.eventPlanner,
     imageAlt: 'Nigerian event planner organising a wedding preparation checklist',

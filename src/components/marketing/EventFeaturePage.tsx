@@ -33,6 +33,7 @@ export default function EventFeaturePage({ path }: { path: EventFeaturePath }) {
                         <span>Event tools</span>
                         <span className="mx-2" aria-hidden="true">/</span>
                         <span aria-current="page" className="text-white">{content.eyebrow}</span>
+                        {content.lastUpdated && <span className="ml-4 text-white/50">Updated {content.lastUpdated}</span>}
                     </nav>
                     <div className="max-w-3xl">
                         <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-orange-200">
