@@ -27,6 +27,10 @@ import {
 } from '../src/seo/traditional-wedding-guides-content';
 import { eventFeaturePages } from '../src/seo/event-feature-pages-content';
 import { pricingPages } from '../src/seo/pricing-pages-content';
+import {
+    publicWeddingSeoPosts,
+    publicEventManagementSeoPosts,
+} from '../src/data/publicWeddingBlogPosts';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(scriptDir, '..');
@@ -444,6 +448,16 @@ for (const [pathname, metadata] of Object.entries(publicPages)) {
         throw new Error(`Rendered route ${pathname} does not contain an H1 heading.`);
     }
     html = html.replace('<div id="root"></div>', `<div id="root">${renderedPage}</div>`);
+    if (pathname === '/resources/blog') {
+        const allSeoPosts = [...publicWeddingSeoPosts, ...publicEventManagementSeoPosts];
+        const linkItems = allSeoPosts
+            .map(p => `<li><a href="/resources/blog/${p.slug}">${p.title.replace(/</g, '&lt;')}</a></li>`)
+            .join('');
+        html = html.replace(
+            '</body>',
+            `<nav aria-label="All articles" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)"><ul>${linkItems}</ul></nav></body>`,
+        );
+    }
     if (pathname === '/') {
         html = html.replace(
             '</head>',
