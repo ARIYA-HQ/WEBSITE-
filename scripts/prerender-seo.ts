@@ -31,6 +31,7 @@ import {
     publicWeddingSeoPosts,
     publicEventManagementSeoPosts,
 } from '../src/data/publicWeddingBlogPosts';
+import ariyaJournalPosts from '../src/data/ariyaJournal.json';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(scriptDir, '..');
@@ -450,7 +451,10 @@ for (const [pathname, metadata] of Object.entries(publicPages)) {
     html = html.replace('<div id="root"></div>', `<div id="root">${renderedPage}</div>`);
     if (pathname === '/resources/blog') {
         const allSeoPosts = [...publicWeddingSeoPosts, ...publicEventManagementSeoPosts];
-        const linkItems = allSeoPosts
+        const journalSlugs = new Set(allSeoPosts.map(p => p.slug));
+        const journalLinks = (ariyaJournalPosts as { slug: string; title: string; status: string }[])
+            .filter(p => p.status === 'published' && !journalSlugs.has(p.slug));
+        const linkItems = [...allSeoPosts, ...journalLinks]
             .map(p => `<li><a href="/resources/blog/${p.slug}">${p.title.replace(/</g, '&lt;')}</a></li>`)
             .join('');
         html = html.replace(
