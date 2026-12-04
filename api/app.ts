@@ -81,7 +81,8 @@ app.get('/resources/blog/:slug', async (req, res) => {
         const rows = await db.blogPosts.getAll();
         if (!Array.isArray(rows)) throw new Error('Invalid blog query result');
 
-        const post = (rows as BlogPost[]).find(
+        const allPosts = mergePublicWeddingSeoPosts(rows as BlogPost[]);
+        const post = allPosts.find(
             (r) =>
                 r.status === 'published' &&
                 (r.slug?.trim() || String(r.id)) === req.params.slug,

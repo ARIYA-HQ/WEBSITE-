@@ -32,9 +32,9 @@ describe('prerenderPageHtml', () => {
 
         expect(html).toContain('<title>Planning &amp; Budgets | ÀRIYÁ</title>');
         expect(html).toContain('name="description" content="Plan events with AriyaHQ."');
-        expect(html).toContain('property="og:url" content="https://ariyahq.com/product/websites/"');
+        expect(html).toContain('property="og:url" content="https://ariyahq.com/product/websites"');
         expect(html).toContain('name="robots" content="index, follow"');
-        expect(html).toContain('<link rel="canonical" href="https://ariyahq.com/product/websites/">');
+        expect(html).toContain('<link rel="canonical" href="https://ariyahq.com/product/websites">');
     });
 
     it('escapes metadata values before writing them into HTML attributes', () => {

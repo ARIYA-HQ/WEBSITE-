@@ -6,6 +6,7 @@ import { checkWaitlistRoleConstraint, db } from '../api/db/supabase.js';
 import type { BlogPost } from '../api/db/supabase.js';
 import { SITE_URL } from '../src/seo/routes.js';
 import { prerenderPageHtml } from '../src/seo/prerender.js';
+import { mergePublicWeddingSeoPosts } from '../src/data/publicWeddingBlogPosts.js';
 
 const port = parseInt(process.env.PORT || '3001');
 
@@ -62,7 +63,8 @@ if (process.env.NODE_ENV === 'production') {
                 throw new Error('Published blog query returned an invalid result');
             }
 
-            const post = rows.find((row): row is BlogPost =>
+            const allPosts = mergePublicWeddingSeoPosts(rows as BlogPost[]);
+            const post = allPosts.find((row): row is BlogPost =>
                 isPublishedBlogPost(row) &&
                 (row.slug?.trim() || String(row.id)) === req.params.slug,
             );

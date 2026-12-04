@@ -2,12 +2,13 @@
     "installCommand": "npm install --legacy-peer-deps",
     "buildCommand": "npm run build",
     "framework": "vite",
+    "trailingSlash": false,
     "outputDirectory": "dist",
     "redirects": [
         { "source": "/product/overview", "destination": "/", "permanent": true },
-        { "source": "/product/planning", "destination": "/wedding-planning/", "permanent": true },
-        { "source": "/product/ai-planning", "destination": "/wedding-planning/", "permanent": true },
-        { "source": "/product/finance", "destination": "/wedding-budget/", "permanent": true }
+        { "source": "/product/planning", "destination": "/wedding-planning", "permanent": true },
+        { "source": "/product/ai-planning", "destination": "/wedding-planning", "permanent": true },
+        { "source": "/product/finance", "destination": "/wedding-budget", "permanent": true }
     ],
     "headers": [
         {
@@ -30,6 +31,12 @@
         },
         {
             "source": "/waitlist",
+            "headers": [
+                { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+            ]
+        },
+        {
+            "source": "/careers",
             "headers": [
                 { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
             ]
@@ -59,6 +66,7 @@
             "source": "/resources/blog/:slug",
             "destination": "/api/index.ts"
         },
+        { "source": "/careers", "destination": "/index.html" },
         { "source": "/admin", "destination": "/index.html" },
         { "source": "/admin/:path*", "destination": "/index.html" },
         { "source": "/login", "destination": "/index.html" },
