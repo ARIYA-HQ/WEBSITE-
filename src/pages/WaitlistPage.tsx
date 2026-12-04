@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Star, Shield, Zap, Instagram, Twitter, Linkedin, Users, Camera, Briefcase, Heart, Gift, Building2, Baby, Share2, Copy, ArrowLeft } from 'lucide-react';
 import waitlistHero from '../assets/images/waitlist_hero.png';
+import waitlistHeroWebp from '../assets/images/waitlist_hero.webp';
 import { Link } from 'react-router-dom';
+import OptImg from '../components/OptImg';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { trackConversion } from '../analytics/analytics';
 
@@ -234,8 +236,9 @@ export default function WaitlistPage() {
                     transition={{ duration: 1.5 }}
                     className="absolute inset-0"
                 >
-                    <img
+                    <OptImg
                         src={waitlistHero}
+                        webpSrc={waitlistHeroWebp}
                         alt="ÀRIYÁ branded tablet and event stationery on a decorated reception table"
                         className="w-full h-full object-cover opacity-60"
                     />

@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Star, Heart, Users, Globe } from 'lucide-react';
 import { EVENT_IMAGES } from '../config/eventImages';
+import OptImg from '../components/OptImg';
 
 export default function AboutPage() {
     return (
@@ -9,7 +10,7 @@ export default function AboutPage() {
             {/* Hero Section */}
             <section className="relative h-[60vh] flex items-center justify-center overflow-hidden bg-white dark:bg-gray-900">
                 <div className="absolute inset-0 z-0">
-                    <img
+                    <OptImg
                         src={EVENT_IMAGES.womenCelebrating}
                         className="w-full h-full object-cover opacity-80"
                         alt="Women celebrating together at a Nigerian event"
@@ -53,7 +54,7 @@ export default function AboutPage() {
                     </div>
                     <div className="relative">
                         <div className="aspect-square bg-gray-200 rounded-[2rem] overflow-hidden">
-                            <img
+                            <OptImg
                                 src={EVENT_IMAGES.eventPlanner}
                                 className="w-full h-full object-cover"
                                 alt="Nigerian event planner coordinating a celebration"

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, Mail, Palette } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import OptImg from '../../components/OptImg';
 import AccountActionModal from '../../components/common/AccountActionModal';
 import { STUDIO_DESIGNS } from '../../config/studioDesigns';
 
@@ -36,7 +37,7 @@ export default function InvitationDesignsPage() {
                         <div className="relative grid grid-cols-2 gap-3 rounded-[2rem] border border-white/80 bg-white/80 p-4 shadow-2xl shadow-gray-900/10 backdrop-blur dark:border-gray-700 dark:bg-gray-950/80 sm:p-6">
                             {invitationDesigns.slice(0, 3).map((design, index) => (
                                 <div key={design.image} className={`relative overflow-hidden rounded-2xl bg-rose-50 dark:bg-gray-800 ${index === 0 ? 'row-span-2 min-h-72' : 'min-h-32'}`}>
-                                    <img src={`/images/ariya-studio/references/${design.image}`} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+                                    <OptImg src={`/images/ariya-studio/references/${design.image}`} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
                                 </div>
                             ))}
                             <div className="col-span-2 flex items-center justify-between rounded-2xl bg-[#fbf6ef] px-4 py-3 dark:bg-gray-800">
@@ -62,7 +63,7 @@ export default function InvitationDesignsPage() {
                         {invitationDesigns.map((design) => (
                             <article key={design.image} className="group overflow-hidden rounded-[1.5rem] border border-gray-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-gray-900/10 dark:border-gray-800 dark:bg-gray-900 dark:hover:shadow-black/30">
                                 <div className="aspect-[3/4] overflow-hidden bg-[#f7f1e8] dark:bg-gray-950">
-                                    <img
+                                    <OptImg
                                         src={`/images/ariya-studio/references/${design.image}`}
                                         alt={`${design.name} wedding invitation design`}
                                         loading="lazy"

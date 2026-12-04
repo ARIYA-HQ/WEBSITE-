@@ -3,6 +3,7 @@ import { ArrowRight, Check, HeartHandshake, Users } from 'lucide-react';
 import { APP_LINKS } from '../config/links';
 import { EVENT_IMAGES } from '../config/eventImages';
 import { trackEvent } from '../analytics/analytics';
+import OptImg from '../components/OptImg';
 import { nigerianTraditionalWeddingFaqs } from '../seo/nigerian-traditional-wedding-content';
 
 const planningChecklist = [
@@ -47,7 +48,7 @@ export default function NigerianTraditionalWeddingPage() {
     return (
         <main className="bg-white text-gray-900 dark:bg-gray-950 dark:text-white">
             <section className="relative isolate overflow-hidden bg-gray-950 pt-24 text-white">
-                <img
+                <OptImg
                     src={EVENT_IMAGES.yorubaCouple}
                     alt="A Nigerian couple celebrating in traditional wedding attire"
                     fetchPriority="high"

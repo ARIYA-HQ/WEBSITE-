@@ -1,6 +1,7 @@
 import React from 'react';
 import { Download, FileText, CheckSquare, Layers } from 'lucide-react';
 import { Resource } from '../../types/cms';
+import OptImg from '../OptImg';
 
 interface ResourceCardProps {
     resource: Resource;
@@ -10,7 +11,7 @@ export default function ResourceCard({ resource }: ResourceCardProps) {
     return (
         <div className="group bg-white dark:bg-gray-900 rounded-[2rem] p-4 hover:shadow-2xl hover:shadow-gray-200/50 dark:hover:shadow-none hover:border-primary-500 transition-all duration-500 flex flex-col border border-transparent dark:border-gray-800">
             <div className="aspect-[4/3] rounded-[1.5rem] overflow-hidden mb-6 relative">
-                <img
+                <OptImg
                     src={resource.image}
                     alt={resource.title}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"

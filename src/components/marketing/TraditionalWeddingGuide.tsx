@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { APP_LINKS } from '../../config/links';
 import { trackEvent } from '../../analytics/analytics';
 import type { TraditionalWeddingGuideContent } from '../../seo/traditional-wedding-guides-content';
+import OptImg from '../OptImg';
 
 const guides = [
     { href: '/nigerian-traditional-wedding', label: 'Nigerian traditional wedding overview' },
@@ -27,7 +28,7 @@ export default function TraditionalWeddingGuide({
     return (
         <main className="bg-white text-gray-900 dark:bg-gray-950 dark:text-white">
             <section className="relative isolate overflow-hidden bg-gray-950 pt-24 text-white">
-                <img
+                <OptImg
                     src={content.image}
                     alt={content.imageAlt}
                     fetchPriority="high"

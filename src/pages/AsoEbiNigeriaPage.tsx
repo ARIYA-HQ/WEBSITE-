@@ -3,6 +3,7 @@ import { ArrowRight, Check, HeartHandshake, Shirt, Wallet } from 'lucide-react';
 import { APP_LINKS } from '../config/links';
 import { EVENT_IMAGES } from '../config/eventImages';
 import { trackEvent } from '../analytics/analytics';
+import OptImg from '../components/OptImg';
 
 const fabrics = [
     {
@@ -109,7 +110,7 @@ export default function AsoEbiNigeriaPage() {
     return (
         <main className="bg-white text-gray-900 dark:bg-gray-950 dark:text-white">
             <section className="relative isolate overflow-hidden bg-gray-950 pt-24 text-white">
-                <img
+                <OptImg
                     src={EVENT_IMAGES.pinkGeleCelebration}
                     alt="Guests in coordinated pink outfits celebrating at a Nigerian wedding"
                     fetchPriority="high"

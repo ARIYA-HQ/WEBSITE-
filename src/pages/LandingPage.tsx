@@ -19,7 +19,9 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { APP_LINKS, EVENT_SITE_EXAMPLE } from '../config/links';
 import { EVENT_IMAGES } from '../config/eventImages';
 import websitePreview from '../assets/images/wedding-website/home-preview-live.jpg';
+import websitePreviewWebp from '../assets/images/wedding-website/home-preview-live.webp';
 import { publicPages } from '../seo/routes';
+import OptImg from '../components/OptImg';
 
 const productLinks = [
     {
@@ -212,6 +214,15 @@ export default function LandingPage() {
                 <picture className="absolute inset-0 -z-20">
                     <source
                         media="(max-width: 767px)"
+                        srcSet="/images/nigerian-events/traditional-couple-reception-mobile.webp"
+                        type="image/webp"
+                    />
+                    <source
+                        srcSet={EVENT_IMAGES.coupleReception.replace('.jpg', '.webp')}
+                        type="image/webp"
+                    />
+                    <source
+                        media="(max-width: 767px)"
                         srcSet="/images/nigerian-events/traditional-couple-reception-mobile.jpg"
                         type="image/jpeg"
                     />
@@ -278,6 +289,11 @@ export default function LandingPage() {
                                 </span>
                             </div>
                             <picture>
+                                <source
+                                    media="(min-width: 1024px)"
+                                    srcSet={websitePreviewWebp}
+                                    type="image/webp"
+                                />
                                 <source
                                     media="(min-width: 1024px)"
                                     srcSet={websitePreview}
@@ -351,7 +367,7 @@ export default function LandingPage() {
                                 href={event.href}
                                 className="group relative isolate flex min-h-[390px] flex-col justify-between overflow-hidden rounded-[1.5rem] bg-[#2c302d] shadow-[0_16px_50px_-28px_rgba(27,30,26,0.55)] ring-1 ring-black/5 transition duration-500 hover:-translate-y-1 hover:shadow-[0_28px_65px_-30px_rgba(27,30,26,0.65)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-700 dark:ring-white/10 md:min-h-[420px]"
                             >
-                                <img
+                                <OptImg
                                     src={event.image}
                                     alt={event.alt}
                                     loading="lazy"
@@ -443,8 +459,9 @@ export default function LandingPage() {
                                     zoealexis.ariyahq.com
                                 </span>
                             </div>
-                            <img
+                            <OptImg
                                 src={websitePreview}
+                                webpSrc={websitePreviewWebp}
                                 alt="Desktop preview of Zoe and Alexis’ wedding website homepage"
                                 loading="lazy"
                                 width={1000}
@@ -543,7 +560,7 @@ export default function LandingPage() {
                                 href="/product/marketplace"
                                 className="group relative aspect-[1.15] overflow-hidden rounded-2xl bg-[#d6d3cc] ring-1 ring-black/5 dark:ring-white/10"
                             >
-                                <img
+                                <OptImg
                                     src={item.image}
                                     alt={item.alt}
                                     loading="lazy"

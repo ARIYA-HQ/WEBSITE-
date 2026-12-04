@@ -13,18 +13,30 @@ import {
 } from 'lucide-react';
 import { APP_LINKS } from '../config/links';
 import heroFloral from '../assets/images/hero_floral.jpg';
+import heroFloralWebp from '../assets/images/hero_floral.webp';
 import heroTable from '../assets/images/hero_table.jpg';
+import heroTableWebp from '../assets/images/hero_table.webp';
 import { EVENT_IMAGES } from '../config/eventImages';
 import { DOMAIN_PRICES_NAIRA, DOMAIN_RENEWAL_MULTIPLIER, STUDIO_PREMIUM_PRICE_NAIRA, WEBSITE_FREE_MONTHS, WEBSITE_KEEP_FOREVER_NAIRA, WEBSITE_OFFLINE_MONTHS } from '../config/pricing';
 import homePreview from '../assets/images/wedding-website/home-preview-live.jpg';
+import homePreviewWebp from '../assets/images/wedding-website/home-preview-live.webp';
 import photoStoryPreview from '../assets/images/wedding-website/photo-story-live.png';
+import photoStoryPreviewWebp from '../assets/images/wedding-website/photo-story-live.webp';
 import coupleStoryPreview from '../assets/images/wedding-website/couple-story-live.png';
+import coupleStoryPreviewWebp from '../assets/images/wedding-website/couple-story-live.webp';
 import schedulePreview from '../assets/images/wedding-website/event-schedule-live.png';
+import schedulePreviewWebp from '../assets/images/wedding-website/event-schedule-live.webp';
 import rsvpPreview from '../assets/images/wedding-website/guest-rsvp-live.png';
+import rsvpPreviewWebp from '../assets/images/wedding-website/guest-rsvp-live.webp';
 import travelPreview from '../assets/images/wedding-website/travel-guide-live.png';
+import travelPreviewWebp from '../assets/images/wedding-website/travel-guide-live.webp';
 import wellWishesPreview from '../assets/images/wedding-website/well-wishes-live.png';
+import wellWishesPreviewWebp from '../assets/images/wedding-website/well-wishes-live.webp';
 import wishlistPreview from '../assets/images/wedding-website/wedding-wishlist-live.png';
+import wishlistPreviewWebp from '../assets/images/wedding-website/wedding-wishlist-live.webp';
 import faqPreview from '../assets/images/wedding-website/faq-live.png';
+import faqPreviewWebp from '../assets/images/wedding-website/faq-live.webp';
+import OptImg from '../components/OptImg';
 import { weddingWebsiteFaqs } from '../seo/wedding-website-content';
 
 const formatNaira = (amount: number) => `₦${amount.toLocaleString('en-NG')}`;
@@ -41,68 +53,68 @@ const websiteDetails = [
 
 const websitePreviews = [
     {
-        image: homePreview,
+        image: homePreview, webp: homePreviewWebp,
         title: 'A personal wedding homepage',
-        description: 'A desktop screenshot of Zoe and Alexis’ live wedding website, with their wedding date, countdown and RSVP link.',
-        alt: 'Desktop screenshot of Zoe and Alexis’ live Ariya wedding website homepage',
+        description: "A desktop screenshot of Zoe and Alexis’ live wedding website, with their wedding date, countdown and RSVP link.",
+        alt: "Desktop screenshot of Zoe and Alexis’ live Ariya wedding website homepage",
         address: 'zoealexis.ariyahq.com',
         width: 1000,
         height: 632,
     },
     {
-        image: photoStoryPreview,
+        image: photoStoryPreview, webp: photoStoryPreviewWebp,
         title: 'A gallery for shared memories',
         description: 'Invite guests to explore wedding memories and share photos from the celebration.',
-        alt: 'Desktop gallery page on Zoe and Alexis’ live wedding website',
+        alt: "Desktop gallery page on Zoe and Alexis’ live wedding website",
         address: 'zoealexis.ariyahq.com/w/zoealexis/gallery',
     },
     {
-        image: coupleStoryPreview,
+        image: coupleStoryPreview, webp: coupleStoryPreviewWebp,
         title: 'Your story, in your words',
         description: 'Introduce yourselves with personal stories about how you met.',
         alt: 'Ariya wedding website Our Story page with a couple portrait',
         address: 'zoealexis.ariyahq.com/#our-story',
     },
     {
-        image: schedulePreview,
+        image: schedulePreview, webp: schedulePreviewWebp,
         title: 'A clear event schedule',
         description: 'Show ceremony times and activities in a timeline guests can check.',
         alt: 'Ariya wedding website schedule showing a timeline for the celebration',
         address: 'zoealexis.ariyahq.com/w/zoealexis/schedule',
     },
     {
-        image: rsvpPreview,
+        image: rsvpPreview, webp: rsvpPreviewWebp,
         title: 'Guest RSVP details',
         description: 'The example RSVP form includes attendance, contact details, plus-ones and dietary information.',
         alt: 'Ariya wedding website RSVP form with attendance choice, guest details and dietary field',
         address: 'zoealexis.ariyahq.com/w/zoealexis/rsvp',
     },
     {
-        image: travelPreview,
+        image: travelPreview, webp: travelPreviewWebp,
         title: 'A travel guide for guests',
         description: 'Share the venue location and travel information guests need to plan their visit.',
         alt: 'Ariya wedding website travel guide showing a Lagos venue and map link',
         address: 'zoealexis.ariyahq.com/w/zoealexis/travel',
     },
     {
-        image: wellWishesPreview,
+        image: wellWishesPreview, webp: wellWishesPreviewWebp,
         title: 'A place for well wishes',
         description: 'Invite friends and family to leave a message or blessing for the couple.',
         alt: 'Ariya wedding website well wishes section with an invitation to send a message',
         address: 'zoealexis.ariyahq.com/#well-wishes',
     },
     {
-        image: wishlistPreview,
+        image: wishlistPreview, webp: wishlistPreviewWebp,
         title: 'An optional wedding wishlist',
-        description: 'The sample shows a wishlist area for the couple’s chosen items.',
+        description: "The sample shows a wishlist area for the couple’s chosen items.",
         alt: 'Ariya wedding website wishlist page managed by the couple',
         address: 'zoealexis.ariyahq.com/w/zoealexis/registry',
     },
     {
-        image: faqPreview,
+        image: faqPreview, webp: faqPreviewWebp,
         title: 'Answers to common questions',
         description: 'Give guests quick answers about the date, venue, dress code and other details.',
-        alt: 'Desktop FAQ page on Zoe and Alexis’ live wedding website',
+        alt: "Desktop FAQ page on Zoe and Alexis’ live wedding website",
         address: 'zoealexis.ariyahq.com/w/zoealexis/faq',
     },
 ];
@@ -153,7 +165,7 @@ const weddingStyles = [
     {
         title: 'Traditional celebration',
         text: 'Share the event schedule, venue and any family-approved guidance guests should know. Customs differ, so confirm details with the families involved.',
-        image: heroFloral,
+        image: heroFloral, webp: heroFloralWebp,
         alt: 'Wedding rings among soft flowers',
     },
     {
@@ -165,7 +177,7 @@ const weddingStyles = [
     {
         title: 'Destination or multi-day',
         text: 'Bring together the event schedule, locations and travel information that guests may need when planning to attend.',
-        image: heroTable,
+        image: heroTable, webp: heroTableWebp,
         alt: 'A decorated table set for a wedding reception',
     },
 ];
@@ -223,7 +235,7 @@ export default function WeddingWebsitePage() {
                     <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
                         <div className="absolute -inset-4 -rotate-2 rounded-[2rem] bg-primary-600/10" />
                         <div className="relative overflow-hidden rounded-[1.75rem] border border-white shadow-2xl">
-                            <img
+                            <OptImg
                                 src={EVENT_IMAGES.coupleReception}
                                 alt="A couple celebrating their wedding with loved ones"
                                 fetchPriority="high"
@@ -296,7 +308,7 @@ export default function WeddingWebsitePage() {
                         </p>
                     </div>
                     <div className="mt-12 grid gap-8">
-                        {websitePreviews.map(({ image, title, description, alt, address, width, height }) => (
+                        {websitePreviews.map(({ image, webp, title, description, alt, address, width, height }) => (
                             <figure
                                 key={title}
                                 className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-950"
@@ -311,8 +323,9 @@ export default function WeddingWebsitePage() {
                                                 {address}
                                             </span>
                                         </div>
-                                        <img
+                                        <OptImg
                                             src={image}
+                                            webpSrc={webp}
                                             alt={alt}
                                             loading="lazy"
                                             width={width}
@@ -406,8 +419,9 @@ export default function WeddingWebsitePage() {
                                 key={style.title}
                                 className="overflow-hidden rounded-3xl border border-gray-100 bg-white dark:border-gray-800 dark:bg-gray-900"
                             >
-                                <img
+                                <OptImg
                                     src={style.image}
+                                    webpSrc={style.webp}
                                     alt={style.alt}
                                     loading="lazy"
                                     className="h-56 w-full object-cover"

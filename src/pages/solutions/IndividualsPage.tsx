@@ -1,4 +1,5 @@
 import React from 'react';
+import OptImg from '../../components/OptImg';
 import {
     Heart,
     Users,
@@ -129,7 +130,7 @@ export default function IndividualsPage() {
 
                     <div className="relative">
                         <div className="aspect-[4/5] bg-rose-100 dark:bg-rose-900/10 rounded-[60px] p-4">
-                            <img
+                            <OptImg
                                 src={EVENT_IMAGES.eventPlanner}
                                 alt="Nigerian event planner preparing a celebration"
                                 className="w-full h-full object-cover rounded-[50px] shadow-2xl"
@@ -161,7 +162,7 @@ export default function IndividualsPage() {
 // Sub-components
 const GalleryImage = ({ src, label, mt = "" }: { src: string, label: string, mt?: string }) => (
     <div className={`relative aspect-[3/4] rounded-3xl overflow-hidden group cursor-pointer ${mt} shadow-lg hover:shadow-2xl transition-all duration-500`}>
-        <img src={src} alt={label} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+        <OptImg src={src} alt={label} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
         <span className="absolute bottom-4 left-4 text-white font-black uppercase tracking-widest text-[10px]">{label}</span>
     </div>

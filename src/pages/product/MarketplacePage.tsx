@@ -3,6 +3,7 @@ import { MapPin, Search, ArrowRight, Star } from 'lucide-react';
 import AccountActionModal from '../../components/common/AccountActionModal';
 import { EVENT_IMAGES } from '../../config/eventImages';
 import { loadPublicVendors, type PublicVendor } from '../../services/publicMarketplace';
+import OptImg from '../../components/OptImg';
 
 const cleanLocation = (value: string) =>
     value.split(',')
@@ -92,17 +93,17 @@ export default function MarketplacePage() {
                         <div className="relative rounded-[2rem] border border-white/80 bg-white/80 p-4 shadow-2xl shadow-gray-900/10 backdrop-blur dark:border-gray-700 dark:bg-gray-950/80 sm:p-6">
                             <div className="grid grid-cols-2 gap-3">
                                 <div className="relative row-span-2 min-h-64 overflow-hidden rounded-2xl bg-pink-100 dark:bg-gray-800">
-                                    <img src={EVENT_IMAGES.florist} alt="Florist preparing flowers for a celebration" className="absolute inset-0 h-full w-full object-cover" />
+                                    <OptImg src={EVENT_IMAGES.florist} alt="Florist preparing flowers for a celebration" className="absolute inset-0 h-full w-full object-cover" />
                                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 pt-12 text-white">
                                         <span className="text-[9px] font-black uppercase tracking-[0.18em]">Find your team</span>
                                         <p className="mt-1 font-serif text-xl">People who make it happen</p>
                                     </div>
                                 </div>
                                 <div className="relative min-h-32 overflow-hidden rounded-2xl bg-rose-100 dark:bg-gray-800">
-                                    <img src={EVENT_IMAGES.eventPlanner} alt="Event planner coordinating a celebration" className="absolute inset-0 h-full w-full object-cover" />
+                                    <OptImg src={EVENT_IMAGES.eventPlanner} alt="Event planner coordinating a celebration" className="absolute inset-0 h-full w-full object-cover" />
                                 </div>
                                 <div className="relative min-h-32 overflow-hidden rounded-2xl bg-orange-100 dark:bg-gray-800">
-                                    <img src={EVENT_IMAGES.coupleReception} alt="A couple celebrating with their event team" className="absolute inset-0 h-full w-full object-cover" />
+                                    <OptImg src={EVENT_IMAGES.coupleReception} alt="A couple celebrating with their event team" className="absolute inset-0 h-full w-full object-cover" />
                                 </div>
                             </div>
                             <div className="mt-4 flex items-center justify-between rounded-2xl bg-[#fbf6ef] px-4 py-3 dark:bg-gray-800">

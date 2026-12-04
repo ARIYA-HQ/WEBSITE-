@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { APP_LINKS } from '../../config/links';
 import { trackEvent } from '../../analytics/analytics';
 import { eventFeaturePages } from '../../seo/event-feature-pages-content';
+import OptImg from '../OptImg';
 
 type EventFeaturePath = keyof typeof eventFeaturePages;
 
@@ -19,7 +20,7 @@ export default function EventFeaturePage({ path }: { path: EventFeaturePath }) {
     return (
         <main className="bg-white text-gray-900 dark:bg-gray-950 dark:text-white">
             <section className="relative isolate overflow-hidden bg-gray-950 pt-24 text-white">
-                <img
+                <OptImg
                     src={content.image}
                     alt={content.imageAlt}
                     fetchPriority="high"

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Search, User, X } from 'lucide-react';
+import OptImg from '../../components/OptImg';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -109,7 +110,7 @@ export default function BlogPage() {
             {featuredPost && (
                 <section className="max-w-7xl mx-auto px-6 md:px-8 mb-28">
                     <Link to={`/resources/blog/${featuredPost.slug || featuredPost.id}`} className="group block relative rounded-[3rem] overflow-hidden aspect-[16/9] md:aspect-[21/9]">
-                        <img
+                        <OptImg
                             src={featuredPost.image}
                             alt={featuredPost.imageAlt || featuredPost.title}
                             fetchPriority="high"
@@ -209,7 +210,7 @@ export default function BlogPage() {
                                 >
                                     <Link to={`/resources/blog/${post.slug || post.id}`} className="group flex h-full flex-col">
                                         <div className="relative mb-7 aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-gray-100 dark:bg-gray-800">
-                                            <img
+                                            <OptImg
                                                 src={post.image}
                                                 alt={post.imageAlt || post.title}
                                                 loading="lazy"

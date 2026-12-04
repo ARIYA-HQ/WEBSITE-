@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { APP_LINKS } from '../config/links';
 import { EVENT_IMAGES } from '../config/eventImages';
+import OptImg from '../components/OptImg';
 import { digitalWeddingInvitationFaqs } from '../seo/digital-wedding-invitations-content';
 
 const benefits = [
@@ -139,7 +140,7 @@ export default function DigitalWeddingInvitationsPage() {
     return (
         <main className="bg-white text-gray-900 dark:bg-gray-950 dark:text-white">
             <section className="relative isolate overflow-hidden bg-gray-950 pt-24 text-white">
-                <img
+                <OptImg
                     src={EVENT_IMAGES.coupleReception}
                     alt="Nigerian couple celebrating with guests at a wedding reception"
                     fetchPriority="high"

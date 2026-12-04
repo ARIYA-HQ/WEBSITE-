@@ -2,6 +2,7 @@ import { ArrowRight, Check, ClipboardList } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { APP_LINKS } from '../../config/links';
 import { trackEvent } from '../../analytics/analytics';
+import OptImg from '../OptImg';
 
 export interface ResourceGuideContent {
     path: string;
@@ -32,7 +33,7 @@ export default function ResourceGuide({ content }: { content: ResourceGuideConte
     return (
         <main className="bg-white text-gray-900 dark:bg-gray-950 dark:text-white">
             <section className="relative isolate overflow-hidden bg-gray-950 pt-24 text-white">
-                <img
+                <OptImg
                     src={content.image}
                     alt={content.imageAlt}
                     fetchPriority="high"

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, User, Twitter, Facebook, Linkedin, Link2 } from 'lucide-react';
+import OptImg from '../OptImg';
 import { BlogPost } from '../../types/cms';
 import DOMPurify from 'dompurify';
 import { toast } from 'sonner';
@@ -116,7 +117,7 @@ export default function BlogPostDetailView({ post, preview = false }: BlogPostDe
                 </header>
 
                 <div className="w-full aspect-[21/9] rounded-[2.5rem] overflow-hidden mb-16 shadow-2xl">
-                    <img
+                    <OptImg
                         src={post.image}
                         className="w-full h-full object-cover"
                         alt={post.imageAlt || post.title}

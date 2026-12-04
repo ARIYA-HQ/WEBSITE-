@@ -12,6 +12,7 @@ import {
 import { toast } from 'sonner';
 import { APP_LINKS } from '../config/links';
 import { EVENT_IMAGES } from '../config/eventImages';
+import OptImg from '../components/OptImg';
 import { trackEvent } from '../analytics/analytics';
 import { weddingBudgetFaqs } from '../seo/wedding-budget-content';
 import { allocateWeddingBudget } from '../utils/weddingBudget';
@@ -213,7 +214,7 @@ export default function WeddingBudgetPage() {
     return (
         <main className="bg-white text-gray-900 dark:bg-gray-950 dark:text-white">
             <section className="relative isolate overflow-hidden bg-gray-950 pt-24 text-white">
-                <img
+                <OptImg
                     src={EVENT_IMAGES.eventPlanner}
                     alt="Nigerian event planner reviewing a wedding plan"
                     fetchPriority="high"
@@ -554,7 +555,7 @@ export default function WeddingBudgetPage() {
             <section className="px-6 py-16 md:px-10 md:py-20 lg:px-16">
                 <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
                     <div className="overflow-hidden rounded-[2rem]">
-                        <img
+                        <OptImg
                             src={EVENT_IMAGES.yorubaCouple}
                             alt="A couple celebrating in traditional Nigerian wedding attire"
                             loading="lazy"

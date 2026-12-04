@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { APP_LINKS } from '../config/links';
 import { EVENT_IMAGES } from '../config/eventImages';
+import OptImg from '../components/OptImg';
 import { trackEvent } from '../analytics/analytics';
 import { weddingVendorsNigeriaFaqs } from '../seo/wedding-vendors-nigeria-content';
 
@@ -114,7 +115,7 @@ export default function WeddingVendorsNigeriaPage() {
     return (
         <main className="bg-white text-gray-900 dark:bg-gray-950 dark:text-white">
             <section className="relative isolate overflow-hidden bg-gray-950 pt-24 text-white">
-                <img
+                <OptImg
                     src={EVENT_IMAGES.eventPlanner}
                     alt="Nigerian event planner reviewing wedding arrangements"
                     fetchPriority="high"

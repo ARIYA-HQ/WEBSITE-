@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Menu } from 'lucide-react';
 import NavDropdown from '../NavDropdown';
 import MobileNav from './MobileNav';
+import OptImg from '../OptImg';
 import { ThemeToggle } from '../ThemeToggle';
 import { NAVIGATION_CONFIG } from '../../config/navigation';
 import type { NavigationItem } from '../../config/navigation';
@@ -90,7 +91,7 @@ function SpotlightCard({ menuTitle }: { menuTitle: string }) {
 
     return (
         <Link to={spotlight.href} className="group relative flex min-h-full overflow-hidden rounded-[1.35rem] bg-gray-900 p-5 text-white">
-            <img src={spotlight.image} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-75 transition duration-500 group-hover:scale-105" />
+            <OptImg src={spotlight.image} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-75 transition duration-500 group-hover:scale-105" />
             <span className="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/35 to-gray-900/5" />
             <span className="relative mt-auto">
                 <span className="inline-flex rounded-full border border-white/30 bg-white/15 px-3 py-1 text-[9px] font-black uppercase tracking-[0.18em] backdrop-blur">{spotlight.eyebrow}</span>

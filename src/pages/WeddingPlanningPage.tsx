@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { APP_LINKS } from '../config/links';
 import { EVENT_IMAGES } from '../config/eventImages';
+import OptImg from '../components/OptImg';
 import { weddingPlanningFaqs } from '../seo/wedding-planning-content';
 
 const contents = [
@@ -113,7 +114,7 @@ export default function WeddingPlanningPage() {
     return (
         <main className="bg-white text-gray-900 dark:bg-gray-950 dark:text-white">
             <section className="relative isolate flex min-h-[620px] items-center overflow-hidden bg-gray-950 pt-24 text-white md:min-h-[700px]">
-                <img
+                <OptImg
                     src={EVENT_IMAGES.coupleReception}
                     alt="A couple celebrating with family and friends at their wedding"
                     fetchPriority="high"
